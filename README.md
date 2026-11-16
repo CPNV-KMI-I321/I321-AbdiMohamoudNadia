@@ -34,6 +34,8 @@ Les autres opérations répondent **501** tant qu'elles ne sont pas implémenté
 5. Répondre 400 si les données sont invalides et 404 si une pizza demandée n'existe pas.
 6. Produire le diagramme Client → Route → Controller → Entity → SQLite.
 
+
+
 Ne mettre aucun SQL dans les routes ou contrôleurs, ni req/res dans les entités.
 La configuration SQLite, la table pizzas, les routes, Swagger et la validation sont déjà fournis.
 

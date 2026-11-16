@@ -20,10 +20,16 @@ export function findById(id) {
 }
 
 export function create(data) {
-  const rows = db.prepare(
-    'INSERT INTO pizzas (name,description,price,imageUrl) VALUES (?,?,?,?)'
-  ).run(data.name,data.description,data.price,data.imageUrl);
-  return rows;
+  // Insère la pizza dans SQLite
+  const result = db.prepare(
+      'INSERT INTO pizzas (name,description,price,imageUrl) VALUES (?,?,?,?)'
+  ).run(data.name, data.description, data.price, data.imageUrl);
+
+  // Récupère l'identifiant attribué par SQLite
+  const id = result.lastInsertRowid;
+
+  // Recherche et retourne la pizza qui vient d'être créée
+  return findById(id);
 }
 
 export function update(id, data) {
