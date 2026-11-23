@@ -15,9 +15,18 @@ db.exec(`
     price REAL NOT NULL CHECK (price >= 0),
     imageUrl TEXT
   );
+  CREATE UNIQUE INDEX IF NOT EXISTS pizzas_name_nocase_unique
+    ON pizzas(name COLLATE NOCASE);
   CREATE TABLE IF NOT EXISTS ingredients (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     price REAL NOT NULL CHECK (price >= 0)
+  );
+  CREATE TABLE IF NOT EXISTS pizza_ingredients (
+  pizza_id INTEGER NOT NULL,
+  ingredient_id INTEGER NOT NULL,
+  PRIMARY KEY (pizza_id, ingredient_id),
+  FOREIGN KEY (pizza_id) REFERENCES pizzas(id) ON DELETE CASCADE,
+  FOREIGN KEY (ingredient_id) REFERENCES ingredients(id)
   );
 `);

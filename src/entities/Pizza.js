@@ -26,5 +26,12 @@ export function remove(id) {
 }
 
 export function findByName(name) {
-  throw Object.assign(new Error('TODO : rechercher le nom avec NOCASE'), { status: 501 });
+  return db.prepare(
+      //- SELECT * : récupère toutes les colonnes de la pizza.
+      // - FROM pizzas : cherche dans la table des pizzas.
+      // - WHERE name = ? : compare le nom avec la valeur fournie.
+      // - COLLATE NOCASE : effectue la comparaison sans tenir compte des majuscules et minuscules.
+      // Et .get(name) transmet le nom recherché à la requête.
+      'SELECT * FROM pizzas WHERE name = ? COLLATE NOCASE'
+  ).get(name);
 }
