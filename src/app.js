@@ -1,6 +1,6 @@
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';
-import routes from './routes';
+import routes from './routes/index.js'; // avec les imports ES natifs de Node.js, pense à préciser l'extension .js et le nom du fichier. et non :import routes from './routes';
 import specification from './openapi.js';
 import errorHandler from './middleware/errorHandler.js';
 

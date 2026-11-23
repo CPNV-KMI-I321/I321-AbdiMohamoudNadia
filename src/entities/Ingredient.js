@@ -1,21 +1,35 @@
-import { fail } from '../validation.js';
+import {db} from "../config/database.js";
 
 export function findAll() {
-  fail(501, 'TODO : lister les ingrédients en SQL');
+  return db.prepare('SELECT * FROM ingredients ORDER BY id').all();
 }
 
 export function findById(id) {
-  fail(501, 'TODO : SELECT par identifiant');
+  const row = db.prepare(
+      'SELECT * from ingredients WHERE id = ?').get(id);
+  return row;
 }
 
 export function create(data) {
-  fail(501, 'TODO : INSERT paramétré');
+
+  // Insère l'ingrédient dans SQLite
+  const result = db.prepare(
+      'INSERT into ingredients (name, price) VALUES (?, ?)').run(data.name,data.price);
+  // Récupère l'identifiant attribué par SQLite
+  const id = result.lastInsertRowid;
+  // Recherche et retourne l'ingrédient qui vient d'être créé
+  return findById(id);
 }
 
 export function update(id, data) {
-  fail(501, 'TODO : UPDATE paramétré');
+
+  const rows = db.prepare(
+      'UPDATE ingredients SET name = ?, price = ? WHERE id = ?'). run(data.name,data.price,id);
+  return rows;
 }
 
 export function remove(id) {
-  fail(501, 'TODO : DELETE paramétré');
+  const rows = db.prepare(
+      'DELETE from ingredients WHERE id = ?').run(id);
+  return rows;
 }
