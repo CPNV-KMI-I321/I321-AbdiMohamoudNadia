@@ -22,7 +22,18 @@ function ensureUniqueName(name, id) {
   const existing = Pizza.findByName(name);
   if (existing && existing.id !== id) fail(409, 'Ce nom de pizza existe déjà.');
 }
+/*
+L'ordre est le suivant :
+1. Validation des données de la pizza.
+2. Validation du tableau des identifiants.
+3. Appel de l'API Ingrédients pour vérifier leur existence.
+4. Ouverture de la transaction SQLite.
+5. Création de la pizza et de ses associations.
+6. Validation de la transaction.
+Pourquoi cet ordre ?
 
+Parce qu'un appel HTTP peut prendre du temps ou échouer. On ne veut pas garder une transaction SQLite ouverte pendant cette attente.
+ */
 export async function create(body) {
   const data = validatePizza(body);
   const ids = validateIngredientIds(body.ingredientIds);
